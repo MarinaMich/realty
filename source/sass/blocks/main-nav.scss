@@ -1,27 +1,30 @@
 .main-nav {
+  margin-right: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  position: relative;
+
   &__list {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     margin: 0;
-    margin-right: 20px;
-    margin-left: 60px;
     padding: 0;
-
+    gap: 20px;
     list-style: none;
-  }
-
-  &__item {
-    margin-right: 20px;
-  }
-
-  &__link {
-    color: $color-default-white;
-
-    &.is-active {
-      opacity: 0.6;
-    }
   }
 
   &__toggle {
     display: none;
+  }
+
+  &__btn.active {
+    background-color: $color-melon-spark;
+  }
+
+  &__btn.active ~ .main-nav__sublist {
+    opacity: 1; /* Показываем подменю */
+    max-height: 500px; /* Устанавливаем максимальную высоту */
   }
 }

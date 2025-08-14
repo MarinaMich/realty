@@ -94,7 +94,8 @@ mixin header(headerMods, currentUrl)
           ul.main-nav__list
             each link in headerLinks
               li.main-nav__item
-                a.main-nav__link(href=link.href)= link.text
-                ul.main-nav__sublist.sublist
+                +btn({text:link.text}).main-nav__btn(aria-expanded="false" aria-controls="list")
+                ul.main-nav__sublist.sublist(aria-hidden="true")
                   each item in link.list
-                    a.sublist__link(item.href)= item.name
+                    li.sublist__item
+                      a.sublist__link(item.href)(tabindex="-1")= item.name
