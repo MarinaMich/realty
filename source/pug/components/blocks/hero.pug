@@ -1,0 +1,11 @@
+mixin hero()
+  section.hero
+    .hero__background
+      +picture()
+    .hero__content
+      h1.hero__title Переезд 123
+      p.hero__text Краснодарский край ждет Вас!
+      .hero__feedback.feedback
+        p.feedback__text Укажите свои критерии выбора недвижимости и мы перезвоним Вам
+        +btn("Заказать звонок").feedback__button
+
