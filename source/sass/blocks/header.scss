@@ -1,5 +1,5 @@
 .header {
-  padding: 28px 0;
+  padding: size(28px) 0;
 
   background-color: $color-deep-lagoon;
 
@@ -10,8 +10,8 @@
   &__logo {
     color: $color-default-white;
     display: flex;
-    height: 100px;
-    width: 100px;
+    height: size(100px);
+    width: size(100px);
     background-color: $color-melon-spark;
     border-radius: 50%;
     justify-content: center;

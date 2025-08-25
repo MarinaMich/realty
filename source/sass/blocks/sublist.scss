@@ -8,7 +8,7 @@
   left: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: size(10px);
   opacity: 0;
   max-height: 0;
   overflow: hidden;
@@ -17,7 +17,7 @@
   color: transparent;
   background-color: $color-twilight-azure;
   width: 100%;
-  border-radius: 10px;
+  border-radius: size(10px);
   padding: 0.5lh;
 
   &__item {
