@@ -1,6 +1,50 @@
 .hero {
-  &__background img {
-    width: size(1920px);
-    height: size(725px);
+  position: relative;
+  min-height: size(725px);
+  color: $color-default-white;
+  display: flex;
+  align-items: center;
+
+  &__background {
+    position: absolute;
+
+    img {
+      width: size(1920px);
+      height: size(725px);
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    padding-top: size(30px);
+    padding-bottom: size(30px);
+    display: grid;
+    gap: size(20px); /* добавляем небольшой интервал между ячейками */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* гибкая сетка */
+    grid-auto-flow: dense; /* автоматическое заполнение ячеек */
+    grid-template-areas:
+      "title feedback"
+      "text feedback";
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 5rem;
+    margin-bottom: 3rem;
+    grid-area: title;
+    display: flex;
+    align-items: center;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 3rem;
+    font-style: italic;
+    grid-area: text;
+  }
+
+  &__feedback {
+    grid-area: feedback;
   }
 }
