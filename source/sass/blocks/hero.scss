@@ -4,9 +4,11 @@
   color: $color-default-white;
   display: flex;
   align-items: center;
+  margin-bottom: 3rem;
 
   &__background {
     position: absolute;
+    background-color: $color-twilight-azure;
 
     img {
       width: size(1920px);
