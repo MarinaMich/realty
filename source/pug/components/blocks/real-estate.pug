@@ -1,0 +1,77 @@
+mixin real-estate()
+  -
+    const typeProperty = [
+      {
+        id: 1,
+        name: "Квартиры",
+        list: [
+          {
+            name: "Студии",
+          },
+          {
+            name: "1-комнатные",
+          },
+          {
+            name: "2-комнатные",
+          },
+          {
+            name: "3-комнатные",
+          },
+          {
+            name: "4-комнатные",
+          },
+          {
+            name: "5-комнатные",
+          },
+          {
+            name: "Пентхайсы",
+          },
+        ],
+      },
+      {
+        id: 2,
+        name: "Дома",
+        list: [
+          {
+            name: "Дачи",
+          },
+          {
+            name: "Частные дома",
+          },
+          {
+            name: "Таунхаусы",
+          },
+          {
+            name: "Дуплексы",
+          },
+          {
+            name: "Части домов",
+          },
+        ],
+      },
+      {
+        id: 3,
+        name: "Земельные участки",
+        list: [
+          {
+            name: "Под ИЖС",
+          },
+          {
+            name: "Дачные",
+          },
+          {
+            name: "Сельхоз",
+          },
+        ],
+      },
+    ];
+
+  section.real-estate.container
+    h2.real-estate__title Варианты недвижимости
+    .real-estate__wrapper
+      each type in typeProperty
+        section.real-estate__type
+          h3.type-property__title!= type.name
+            ul
+              each item in type.list
+                li= item.name
