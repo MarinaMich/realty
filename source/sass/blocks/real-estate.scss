@@ -1,0 +1,45 @@
+.real-estate {
+  &__type {
+    margin-bottom: size(30px);
+  }
+
+  &__wrapper {
+    background-color: rgba($color-apricot-coal, 0.7);
+    padding: size(20px);
+    border-radius: size(10px);
+    border: size(5px) solid $color-twilight-azure;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: size(20px);
+  }
+
+  &__personal {
+    padding: size(20px);
+    border-radius: size(10px);
+    border: size(5px) solid $color-diamond-drift;
+  }
+
+  &__input {
+    font-size: 1.5rem;
+    padding: size(14px);
+    width: 100%;
+  }
+
+  &__toggles {
+    display: flex;
+    padding: size(20px);
+    border-radius: size(10px);
+    border: size(5px) solid $color-diamond-drift;
+  }
+
+  &__toggle,
+  &__toggle:last-of-type {
+    padding: size(14px) 0 size(20px) size(26px);
+    font-size: 1.5rem;
+    width: 100%;
+  }
+
+}

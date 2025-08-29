@@ -67,11 +67,24 @@ mixin real-estate()
     ];
 
   section.real-estate.container
-    h2.real-estate__title Варианты недвижимости
-    .real-estate__wrapper
-      each type in typeProperty
-        section.real-estate__type
-          h3.type-property__title!= type.name
-            ul
-              each item in type.list
-                li= item.name
+    h2.real-estate__title.title Варианты недвижимости
+    each type in typeProperty
+      section.real-estate__type
+        h3.real-estate__subtitle.title__subtitle!= type.name
+        .real-estate__wrapper(data-form-validate="data-form-validate", data-callback="base")
+          form.real-estate__form(method="post", action="https://echo.htmlacademy.ru/")
+            .real-estate__toggles
+              .real-estate__block
+                each item in type.list
+                  .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
+                    +custom-toggle({inputLabel: item.name, inputType: "checkbox", inputName: item.name, inputValue: item.name}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
+              .real-estate__block
+                .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
+                  +custom-toggle({inputLabel: "Новостройки", inputType: "checkbox", inputName: "Новостройки", inputValue: "Новостройки"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
+                  +custom-toggle({inputLabel: "Вторичка", inputType: "checkbox", inputName: "Вторичка", inputValue: "Вторичка"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
+            .real-estate__personal
+              +custom-input({inputLabel: "Введите Ваше имя", inputType: "text", inputName: "user-name"}).custom-input.real-estate__input(data-validate-type="text", data-limitation="name", data-required="data-required")
+              +custom-input({inputLabel: "Введите Ваш номер телефона", inputType: "phone", inputName: "user-phone"}).custom-input.real-estate__input(data-validate-type="phone", data-required="data-required")
+            .real-estate__button
+              +btn({text: "Сбросить форму", type: "reset"}).btn--form
+              +btn({text: "Отправить форму", type: "submit"}).btn--form

@@ -53,7 +53,7 @@
       width: 28px;
       height: 28px;
 
-      border: 1.5px solid #2c39f2;
+      border: 1.5px solid $color-twilight-azure;
 
       transition: border 0.3s ease;
 
@@ -66,7 +66,7 @@
         width: 20px;
         height: 20px;
 
-        background-color: rgba(#2c39f2, 0);
+        background-color: rgba($color-diamond-drift, 0);
 
         transform: translate(-50%, -50%);
 
@@ -109,10 +109,10 @@
   }
 
   input:checked + .custom-toggle__icon {
-    border: 1.5px solid #2c39f2;
+    border: 1.5px solid $color-twilight-azure;
 
     &::before {
-      background-color: #2c39f2;
+      background-color: $color-diamond-drift;
     }
   }
 
