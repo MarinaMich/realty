@@ -1,0 +1,36 @@
+.slides {
+  display: flex;
+  align-items: center;
+  padding-left: size(20px);
+  padding-right: size(20px);
+
+  &__swiper-container {
+    height: 900px;
+    overflow: hidden;
+    border-radius: size(20px);
+  }
+
+  &__swiper-slide {
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 size(4px) size(10px) $color-twilight-azure;
+    border-radius: size(20px);
+    transition: transform $trans-600;
+
+    img {
+      width: size(700px);
+      height: size(490px);
+      object-fit: cover;
+      border-radius: size(20px);
+    }
+
+    &.is-center {
+      transform: scaleX(1.02);
+      z-index: 2;
+      box-shadow: 0 size(8px) size(32px) rgba($color-default-black, 0.12);
+    }
+  }
+
+}

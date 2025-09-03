@@ -4,6 +4,11 @@
   }
 
   &__wrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__form-wrap {
     background-color: rgba($color-apricot-coal, 0.7);
     padding: size(20px);
     border-radius: size(10px);
@@ -20,6 +25,7 @@
     padding: size(20px);
     border-radius: size(10px);
     border: size(5px) solid $color-diamond-drift;
+    width: size(800px);
   }
 
   &__input {
@@ -35,11 +41,26 @@
     border: size(5px) solid $color-diamond-drift;
   }
 
+  &__block {
+    padding: size(20px);
+    border-radius: size(10px);
+    border: size(5px) solid $color-apricot-coal;
+  }
+
   &__toggle,
   &__toggle:last-of-type {
-    padding: size(14px) 0 size(20px) size(26px);
+    padding: size(14px) 0 size(20px) 0;
     font-size: 1.5rem;
     width: 100%;
   }
 
+  &__buttons {
+    display: flex;
+    gap: size(20px);
+    justify-content: center;
+  }
+
+  &__button {
+    font-size: 1.5rem;
+  }
 }

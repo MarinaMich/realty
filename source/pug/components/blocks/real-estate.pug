@@ -27,6 +27,50 @@ mixin real-estate()
             name: "Пентхайсы",
           },
         ],
+        slides: [
+          {
+            imgName: "photo2",
+            tabletImg: "photo2-tablet",
+            mobileImg: "photo2-mobile",
+            title: "Вид из окна квартиры."
+          },
+          {
+            imgName: "photo3",
+            tabletImg: "photo3-tablet",
+            mobileImg: "photo3-mobile",
+            title: "Вид с высоты на жилой комплекс."
+          },
+          {
+            imgName: "photo4",
+            tabletImg: "photo4-tablet",
+            mobileImg: "photo4-mobile",
+            title: "Вид с высоты на многоэтажный дом."
+          },
+          {
+            imgName: "photo6",
+            tabletImg: "photo6-tablet",
+            mobileImg: "photo6-mobile",
+            title: "Вид зоны отдыха с очагом в жилом комплексе."
+          },
+          {
+            imgName: "photo7",
+            tabletImg: "photo7-tablet",
+            mobileImg: "photo7-mobile",
+            title: "Вид зоны отдыха с бассейном в жилом комплексе."
+          },
+          {
+            imgName: "photo12",
+            tabletImg: "photo12-tablet",
+            mobileImg: "photo12-mobile",
+            title: "Вид района новой застройки."
+          },
+          {
+            imgName: "photo13",
+            tabletImg: "photo13-tablet",
+            mobileImg: "photo13-mobile",
+            title: "Вид района новой застройки."
+          },
+        ],
       },
       {
         id: 2,
@@ -48,6 +92,38 @@ mixin real-estate()
             name: "Части домов",
           },
         ],
+        slides: [
+          {
+            imgName: "photo1",
+            tabletImg: "photo1-tablet",
+            mobileImg: "photo1-mobile",
+            title: "Вид из окна квартиры."
+          },
+          {
+            imgName: "photo8",
+            tabletImg: "photo8-tablet",
+            mobileImg: "photo8-mobile",
+            title: "Вид с высоты на жилой комплекс."
+          },
+          {
+            imgName: "photo9",
+            tabletImg: "photo9-tablet",
+            mobileImg: "photo9-mobile",
+            title: "Вид с высоты на многоэтажный дом."
+          },
+          {
+            imgName: "photo10",
+            tabletImg: "photo10-tablet",
+            mobileImg: "photo10-mobile",
+            title: "Вид на жилой комплекс."
+          },
+          {
+            imgName: "photo11",
+            tabletImg: "photo11-tablet",
+            mobileImg: "photo11-mobile",
+            title: "Вид зоны отдыха с очагом в жилом комплексе."
+          },
+        ],
       },
       {
         id: 3,
@@ -63,6 +139,20 @@ mixin real-estate()
             name: "Сельхоз",
           },
         ],
+        slides: [
+          {
+            imgName: "photo2",
+            tabletImg: "photo2-tablet",
+            mobileImg: "photo2-mobile",
+            title: "Вид из окна квартиры."
+          },
+          {
+            imgName: "photo3",
+            tabletImg: "photo3-tablet",
+            mobileImg: "photo3-mobile",
+            title: "Вид с высоты на жилой комплекс."
+          },
+        ],
       },
     ];
 
@@ -71,20 +161,33 @@ mixin real-estate()
     each type in typeProperty
       section.real-estate__type
         h3.real-estate__subtitle.title__subtitle!= type.name
-        .real-estate__wrapper(data-form-validate="data-form-validate", data-callback="base")
-          form.real-estate__form(method="post", action="https://echo.htmlacademy.ru/")
-            .real-estate__toggles
-              .real-estate__block
-                each item in type.list
+        .real-estate__wrapper
+          .real-estate__form-wrap(data-form-validate="data-form-validate", data-callback="base")
+            form.real-estate__form(method="post", action="https://echo.htmlacademy.ru/")
+              .real-estate__toggles
+                .real-estate__block
+                  each item in type.list
+                    .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
+                      +custom-toggle({inputLabel: item.name, inputType: "checkbox", inputName: item.name, inputValue: item.name}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
+                .real-estate__block
                   .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
-                    +custom-toggle({inputLabel: item.name, inputType: "checkbox", inputName: item.name, inputValue: item.name}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
-              .real-estate__block
-                .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
-                  +custom-toggle({inputLabel: "Новостройки", inputType: "checkbox", inputName: "Новостройки", inputValue: "Новостройки"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
-                  +custom-toggle({inputLabel: "Вторичка", inputType: "checkbox", inputName: "Вторичка", inputValue: "Вторичка"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
-            .real-estate__personal
-              +custom-input({inputLabel: "Введите Ваше имя", inputType: "text", inputName: "user-name"}).custom-input.real-estate__input(data-validate-type="text", data-limitation="name", data-required="data-required")
-              +custom-input({inputLabel: "Введите Ваш номер телефона", inputType: "phone", inputName: "user-phone"}).custom-input.real-estate__input(data-validate-type="phone", data-required="data-required")
-            .real-estate__button
-              +btn({text: "Сбросить форму", type: "reset"}).btn--form
-              +btn({text: "Отправить форму", type: "submit"}).btn--form
+                    +custom-toggle({inputLabel: "Новостройки", inputType: "checkbox", inputName: "Новостройки", inputValue: "Новостройки"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
+                    +custom-toggle({inputLabel: "Вторичка", inputType: "checkbox", inputName: "Вторичка", inputValue: "Вторичка"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
+              .real-estate__personal
+                +custom-input({inputLabel: "Ваше имя", inputType: "text", inputName: "user-name"}).custom-input.real-estate__input(data-validate-type="text", data-limitation="name", data-required="data-required")
+                +custom-input({inputLabel: "Ваш номер телефона", inputType: "phone", inputName: "user-phone"}).custom-input.real-estate__input(data-validate-type="phone", data-required="data-required")
+              .real-estate__buttons
+                +btn({text: "Очистить форму", type: "reset"}).btn--form.real-estate__button
+                +btn({text: "Заказать звонок", type: "submit"}).btn--form.real-estate__button
+          if type.slides && type.slides.length > 0
+            .real-estate__slides.slides
+              .swiper.slides__swiper-container(slides-swiper)
+                .swiper-wrapper.slides__swiper-wrapper
+                  each slide in type.slides
+                    .swiper-slide.slides__swiper-slide
+                      +responsive-img(
+                        'content',
+                        slide.imgName, 'jpg', 700, 490, slide.title,
+                        slide.tabletImg, 350, 245,
+                        slide.mobileImg, 280, 196
+                      )

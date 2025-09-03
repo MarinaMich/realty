@@ -1,0 +1,10 @@
+mixin responsive-img(path, image, format, width, height, altText, tabletImg, tabletWidth, tabletHeight, mobileImg, mobileWidth, mobileHeight)
+  picture(class!=attributes.class)
+    source(media='(max-width: 767px)' srcset="img/" + path + "/" + mobileImg + ".webp" + ", " + "img/" + path + "/" + mobileImg + "@2x.webp" + " 2x", width= mobileWidth, height= mobileHeight)
+    source(media='(max-width: 1023px)' srcset="img/" + path + "/" + tabletImg + ".webp" + ", " + "img/" + path + "/" + tabletImg + "@2x.webp" + " 2x", width= tabletWidth, height= tabletHeight)
+    source(type="image/webp" srcset="img/" + path + "/" + image + ".webp" + ", " + "img/" + path + "/" + image + "@2x.webp" + " 2x", width= width, height= height)
+
+    source(media='(max-width: 767px)' srcset="img/" + path + "/" + mobileImg + "." + format + ", " + "img/" + path + "/" + mobileImg + "@2x." + format + " 2x", width= mobileWidth, height= mobileHeight)
+    source(media='(max-width: 1023px)' srcset="img/" + path + "/" + tabletImg + "." + format + ", " + "img/" + path + "/" + tabletImg + "@2x." + format + " 2x", width= tabletWidth, height= tabletHeight)
+    source(type="image/webp" srcset="img/" + path + "/" + image + "." + format + ", " + "img/" + path + "/" + image + "@2x." + format + " 2x")
+    img(src="img/" + path + "/" + image + "." + format, srcset= "img/" + path + "/" + image + "@2x." + format + " 2x", width= width, height= height, alt= altText)
