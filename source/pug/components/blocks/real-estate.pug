@@ -166,8 +166,8 @@ mixin real-estate()
             form.real-estate__form(method="post", action="https://echo.htmlacademy.ru/")
               .real-estate__toggles
                 .real-estate__block
-                  each item in type.list
-                    .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
+                  .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
+                    each item in type.list
                       +custom-toggle({inputLabel: item.name, inputType: "checkbox", inputName: item.name, inputValue: item.name}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
                 .real-estate__block
                   .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
