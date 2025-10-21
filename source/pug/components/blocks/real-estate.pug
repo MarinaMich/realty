@@ -163,7 +163,7 @@ mixin real-estate()
         h3.real-estate__subtitle.title__subtitle!= type.name
         .real-estate__wrapper
           .real-estate__form-wrap(data-form-validate="data-form-validate", data-callback="base")
-            form.real-estate__form(method="post", action="https://echo.htmlacademy.ru/")
+            form.real-estate__form(method="post", action="http://localhost:3000/send-email")
               .real-estate__toggles
                 .real-estate__block
                   .toggle-group(data-validate-type="toggle-group", data-message-base="Поле обязательно к заполнению")
@@ -174,8 +174,8 @@ mixin real-estate()
                     +custom-toggle({inputLabel: "Новостройки", inputType: "checkbox", inputName: "Новостройки", inputValue: "Новостройки"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
                     +custom-toggle({inputLabel: "Вторичка", inputType: "checkbox", inputName: "Вторичка", inputValue: "Вторичка"}).custom-toggle.custom-toggle--checkbox.real-estate__toggle
               .real-estate__personal
-                +custom-input({inputLabel: "Ваше имя", inputType: "text", inputName: "user-name"}).custom-input.real-estate__input(data-validate-type="text", data-limitation="name", data-required="data-required")
-                +custom-input({inputLabel: "Ваш номер телефона", inputType: "phone", inputName: "user-phone"}).custom-input.real-estate__input(data-validate-type="phone", data-required="data-required")
+                +custom-input({inputLabel: "Ваше имя", inputType: "text", inputName: "user-name", inputId: "name"}).custom-input.real-estate__input(data-validate-type="text", data-limitation="name", data-required="data-required")
+                +custom-input({inputLabel: "Ваш номер телефона", inputType: "phone", inputName: "user-phone", inputId: "phone"}).custom-input.real-estate__input(data-validate-type="phone", data-required="data-required")
               .real-estate__buttons
                 +btn({text: "Очистить форму", type: "reset"}).btn--form.real-estate__button
                 +btn({text: "Заказать звонок", type: "submit"}).btn--form.real-estate__button

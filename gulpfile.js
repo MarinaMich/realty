@@ -46,4 +46,17 @@ const nomin = gulp.series(clean, copy, sprite, gulp.parallel(compileStyles, comp
 
 const optimize = gulp.series(gulp.parallel(optimizePng, optimizeJpg, optimizeSvg));
 
-export {createWebp as webp, createAvif as avif, build, start, dev, nomin, optimize};
+// Задача для запуска сервера с nodemon
+const runServer = () => {
+  return gulp.src('server.js')
+    .pipe(gulp.dest('.'))
+    .pipe(nodemon({
+      script: 'server.js',
+      ext: 'js',
+      env: { 'NODE_ENV': 'development' },
+      ignore: ['node_modules'],
+      watch: ['server.js'],
+    }));
+};
+
+export {createWebp as webp, createAvif as avif, build, start, dev, nomin, optimize, runServer};
